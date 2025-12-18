@@ -1,0 +1,404 @@
+{
+    "info": {
+        "name": "Delivery Database API",
+        "description": "REST API для управління базою даних системи доставки",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Cities",
+            "item": [
+                {
+                    "name": "Get All Cities",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:5000/api/cities",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "cities"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get City by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:5000/api/cities/1",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "cities",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create City",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"id_city\": 16,\n  \"city_name\": \"Zaporizhzhia\",\n  \"region\": \"Zaporizka\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:5000/api/cities",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "cities"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Update City",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"city_name\": \"Zaporizhzhia Updated\",\n  \"region\": \"Zaporizka\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:5000/api/cities/16",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "cities",
+                                "16"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Delete City",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:5000/api/cities/16",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "cities",
+                                "16"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Viddilennia (M:1 with Cities)",
+            "item": [
+                {
+                    "name": "Get All Offices",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:5000/api/viddilennia",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "viddilennia"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Offices by City (M:1)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:5000/api/viddilennia/by-city/1",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "viddilennia",
+                                "by-city",
+                                "1"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Posylky (M:1 relationships)",
+            "item": [
+                {
+                    "name": "Get All Packages",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:5000/api/posylky",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "posylky"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Packages by Sender (M:1)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:5000/api/posylky/by-sender/1",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "posylky",
+                                "by-sender",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Packages by Receiver (M:1)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:5000/api/posylky/by-receiver/2",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "posylky",
+                                "by-receiver",
+                                "2"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Package",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"id_posylky\": 16,\n  \"description\": \"Test Package\",\n  \"weight\": 2.5,\n  \"status\": \"Created\",\n  \"id_vidpravnyka\": 1,\n  \"id_otrymuvacha\": 2,\n  \"id_type\": 1\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:5000/api/posylky",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "posylky"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Dostavky (M:M - Packages by Courier)",
+            "item": [
+                {
+                    "name": "Get All Deliveries",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:5000/api/dostavky",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "dostavky"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Packages by Courier (M:M)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:5000/api/dostavky/packages-by-courier/1",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "dostavky",
+                                "packages-by-courier",
+                                "1"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "History (M:M - Packages by Office)",
+            "item": [
+                {
+                    "name": "Get All History",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:5000/api/history",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "history"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Packages by Office (M:M)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:5000/api/history/packages-by-office/1",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "history",
+                                "packages-by-office",
+                                "1"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Operatori (M:1 with Viddilennia)",
+            "item": [
+                {
+                    "name": "Get All Operators",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:5000/api/operatori",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "operatori"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Operators by Office (M:1)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:5000/api/operatori/by-viddilennia/1",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "operatori",
+                                "by-viddilennia",
+                                "1"
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
